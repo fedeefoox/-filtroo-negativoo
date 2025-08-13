@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Filtro Negativo con Permiso Manual</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    video {
+      transform: scaleX(-1);
+      filter: invert(1);
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      display: none;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background-color: #1e90ff;
+      color: white;
+      margin-top: 20px;
+    }
+    #mensaje {
+      margin-top: 15px;
+      font-size: 1em;
+      color: #ff6666;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay playsinline></video>
+  <button id="activarCamara">Activar cámara</button>
+  <div id="mensaje"></div>
+
+  <script>
+    const video = document.querySelector('video');
+    const btn = document.getElementById('activarCamara');
+    const mensaje = document.getElementById('mensaje');
+
+    btn.addEventListener('click', () => {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          video.srcObject = stream;
+          video.style.display = 'block';
+          btn.style.display = 'none';
+          mensaje.textContent = '';
+        })
+        .catch(err => {
+          mensaje.textContent = 'Error al acceder a la cámara: ' + err.message;
+        });
+    });
+  </script>
+</body>
+</html>
